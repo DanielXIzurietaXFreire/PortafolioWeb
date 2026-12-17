@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daniel Izurieta Freire | Ingeniero en Software</title>
+    <title>Daniel Izurieta Freire | Ingeniero de Software</title>
     <meta name="description"
-        content="Portafolio de Izurieta Freire Kevin Daniel, ingeniero en software enfocado en desarrollo web, móvil e inteligencia artificial." />
+        content="Portafolio de Kevin Daniel Izurieta Freire, Ingeniero de Software: desarrollo full-stack web y móvil e inteligencia artificial aplicada." />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,1319 +16,842 @@
         rel="stylesheet" />
 
     <style>
-        /* ========= RESET & BASE ========= */
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        /* ===== Diseño 2026 — Kevin Daniel Izurieta Freire ===== */
         :root {
-            --primary: #00d9ff;
-            --secondary: #ff006e;
-            --accent: #8000ff;
-            --bg-dark: #050716;
-            --bg-elevated: #101426;
-            --bg-card: #171c34;
-            --text-primary: #ffffff;
-            --text-secondary: #b0b8d0;
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(0, 217, 255, 0.5);
-            --radius-lg: 16px;
-            --radius-md: 10px;
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --surface-2: #f0f3f9;
+            --ink: #0f1b2d;
+            --ink-2: #44526a;
+            --ink-3: #6b7890;
+            --navy: #1f3a5f;
+            --accent: #2f6fed;
+            --accent-soft: rgba(47, 111, 237, 0.09);
+            --accent-2: #12b5a6;
+            --line: #e2e7f0;
+            --line-strong: #cdd5e3;
+            --ok: #16a34a;
+            --radius-lg: 18px;
+            --radius-md: 12px;
             --radius-pill: 999px;
-            --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+            --shadow-sm: 0 1px 2px rgba(15, 27, 45, 0.05), 0 2px 8px rgba(15, 27, 45, 0.04);
+            --shadow-md: 0 10px 30px rgba(15, 27, 45, 0.08);
+            --mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --header-bg: rgba(246, 247, 251, 0.82);
         }
 
-        html {
-            scroll-behavior: smooth;
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1220;
+                --surface: #111a2c;
+                --surface-2: #16213a;
+                --ink: #e8edf6;
+                --ink-2: #b3bfd3;
+                --ink-3: #8593ab;
+                --navy: #9fbcef;
+                --accent: #6b9bff;
+                --accent-soft: rgba(107, 155, 255, 0.12);
+                --accent-2: #2dd4bf;
+                --line: #1f2b44;
+                --line-strong: #2b3a59;
+                --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+                --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.35);
+                --header-bg: rgba(11, 18, 32, 0.82);
+            }
         }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
         body {
             min-height: 100vh;
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
             background:
-                radial-gradient(circle at top left, rgba(0, 217, 255, 0.12), transparent 55%),
-                radial-gradient(circle at bottom right, rgba(255, 0, 110, 0.1), transparent 55%),
-                radial-gradient(circle at top right, rgba(128, 0, 255, 0.12), transparent 55%),
-                linear-gradient(135deg, #050716, #050918 40%, #050716 100%);
-            background-attachment: fixed;
-            line-height: 1.6;
-            overflow-x: hidden;
+                radial-gradient(900px 480px at 85% -10%, var(--accent-soft), transparent 70%),
+                radial-gradient(700px 420px at -10% 20%, rgba(18, 181, 166, 0.06), transparent 70%);
         }
 
-        main {
-            position: relative;
-            z-index: 1;
-        }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+        ul { list-style: none; }
+        strong { color: var(--ink); font-weight: 600; }
 
-        /* ========= ACCESIBILIDAD ========= */
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
         .skip-link {
             position: absolute;
-            top: -40px;
             left: 1rem;
-            background: var(--primary);
-            color: #000;
-            padding: 0.5rem 1rem;
-            border-radius: var(--radius-pill);
-            font-size: 0.9rem;
+            top: -60px;
+            z-index: 3000;
+            background: var(--accent);
+            color: #fff;
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-md);
             font-weight: 600;
-            text-decoration: none;
-            z-index: 2000;
-            transition: top 0.2s ease;
+            transition: top 0.2s;
         }
+        .skip-link:focus { top: 1rem; }
 
-        .skip-link:focus {
-            top: 1rem;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        /* ========= ANIMACIONES ========= */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes glowPulse {
-
-            0%,
-            100% {
-                box-shadow: 0 0 0 rgba(0, 217, 255, 0.4);
-            }
-
-            50% {
-                box-shadow: 0 0 35px rgba(0, 217, 255, 0.8);
-            }
-        }
-
-        @keyframes floatY {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-12px);
-            }
-        }
-
-        @keyframes gradientShift {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        @keyframes modalIn {
-            from {
-                opacity: 0;
-                transform: translateY(12px) scale(0.96);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* ========= LAYOUT GENERAL ========= */
-        .page-shell {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem 4rem;
-        }
-
-        section {
-            padding: 4rem 0;
-        }
-
-        .section-header {
-            margin-bottom: 2.5rem;
-        }
-
-        .section-kicker {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 0.35rem;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 3vw, 2.4rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .section-title::after {
-            content: '';
-            display: inline-block;
-            width: 64px;
-            height: 3px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-        }
-
-        .section-subtitle {
-            margin-top: 0.75rem;
-            max-width: 650px;
-            color: var(--text-secondary);
-            font-size: 0.98rem;
-        }
-
-        /* ========= HEADER / NAV ========= */
+        /* ========= HEADER ========= */
         header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            backdrop-filter: blur(18px);
-            background: linear-gradient(to bottom, rgba(5, 7, 22, 0.96), rgba(5, 7, 22, 0.78));
-            border-bottom: 1px solid var(--border-subtle);
+            background: var(--header-bg);
+            backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid var(--line);
         }
 
         .nav-bar {
-            max-width: 1200px;
+            max-width: 1140px;
             margin: 0 auto;
-            padding: 1rem 1.5rem;
+            padding: 0.85rem 1.5rem;
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 1.5rem;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
+        .brand { display: flex; align-items: center; gap: 0.7rem; margin-right: auto; }
 
         .brand-mark {
-            width: 34px;
-            height: 34px;
-            border-radius: 12px;
-            background: radial-gradient(circle at 20% 0%, var(--primary), transparent 60%),
-                radial-gradient(circle at 80% 100%, var(--secondary), transparent 60%),
-                #050716;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.9rem;
-            border: 1px solid var(--border-strong);
-            animation: glowPulse 3.4s ease-in-out infinite;
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand-name {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
             font-weight: 800;
-            letter-spacing: -0.06em;
-            font-size: 1.2rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-            background-size: 220% 220%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientShift 7s ease infinite;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            color: #fff;
+            background: linear-gradient(135deg, var(--navy), var(--accent));
+            box-shadow: 0 6px 16px rgba(47, 111, 237, 0.3);
         }
 
-        .brand-role {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-        }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+        .brand-name { font-weight: 700; font-size: 0.95rem; }
+        .brand-role { font-size: 0.75rem; color: var(--ink-3); }
 
-        #nav-toggle {
-            display: none;
-        }
+        #nav-toggle { display: none; }
 
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+        .nav-links { display: flex; gap: 0.25rem; }
 
         .nav-links a {
-            padding: 0.45rem 0.9rem;
-            border-radius: var(--radius-pill);
-            font-size: 0.84rem;
+            font-size: 0.88rem;
             font-weight: 500;
-            text-decoration: none;
-            color: var(--text-secondary);
-            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+            color: var(--ink-2);
+            padding: 0.45rem 0.75rem;
+            border-radius: 8px;
+            transition: color 0.15s, background 0.15s;
         }
-
-        .nav-links a:hover,
-        .nav-links a:focus-visible {
-            background: rgba(0, 217, 255, 0.12);
-            color: var(--primary);
-            transform: translateY(-1px);
-        }
+        .nav-links a:hover { color: var(--accent); background: var(--accent-soft); }
 
         .nav-cta {
-            margin-left: 0.5rem;
-            padding: 0.55rem 1.3rem;
-            border-radius: var(--radius-pill);
-            border: 1px solid var(--border-strong);
-            background: linear-gradient(135deg, rgba(0, 217, 255, 0.16), rgba(128, 0, 255, 0.1));
-            color: var(--text-primary);
-            font-size: 0.86rem;
-            font-weight: 600;
-            text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            background: var(--ink);
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-pill);
+            transition: transform 0.15s, background 0.15s;
         }
-
         .nav-cta span {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.7rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            padding: 0.05rem 0.35rem;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.18);
         }
+        .nav-cta:hover { transform: translateY(-1px); background: var(--accent); }
 
-        .nav-cta:hover,
-        .nav-cta:focus-visible {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.35);
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #050716;
+        @media (prefers-color-scheme: dark) {
+            .nav-cta { background: var(--accent); color: #0b1220; }
+            .nav-cta:hover { background: #8fb3ff; }
         }
 
         .nav-toggle-label {
             display: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 999px;
-            border: 1px solid var(--border-subtle);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--line-strong);
             align-items: center;
             justify-content: center;
             cursor: pointer;
         }
-
-        .nav-toggle-label span {
-            width: 16px;
-            height: 2px;
-            background: var(--text-primary);
-            position: relative;
-        }
-
+        .nav-toggle-label span,
         .nav-toggle-label span::before,
         .nav-toggle-label span::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            width: 16px;
+            display: block;
+            width: 18px;
             height: 2px;
-            background: inherit;
+            border-radius: 2px;
+            background: var(--ink);
+            position: relative;
+            transition: transform 0.2s, background 0.2s;
         }
+        .nav-toggle-label span::before,
+        .nav-toggle-label span::after { content: ''; position: absolute; left: 0; }
+        .nav-toggle-label span::before { top: -6px; }
+        .nav-toggle-label span::after { top: 6px; }
 
-        .nav-toggle-label span::before {
-            top: -5px;
-        }
+        #nav-toggle:checked + .nav-toggle-label span { background: transparent; }
+        #nav-toggle:checked + .nav-toggle-label span::before { transform: translateY(6px) rotate(45deg); }
+        #nav-toggle:checked + .nav-toggle-label span::after { transform: translateY(-6px) rotate(-45deg); }
 
-        .nav-toggle-label span::after {
-            top: 5px;
-        }
-
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
+            .nav-toggle-label { display: inline-flex; order: 3; }
+            .nav-cta { order: 2; }
             .nav-links {
-                position: fixed;
-                inset: 56px 0 auto;
-                background: rgba(5, 7, 22, 0.98);
-                border-bottom: 1px solid var(--border-subtle);
-                padding: 0.75rem 1.5rem 1rem;
-                display: flex;
-                gap: 0.3rem;
-                overflow-x: auto;
-            }
-
-            .nav-cta {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                padding: 0.75rem 1.25rem 1.25rem;
+                background: var(--surface);
+                border-bottom: 1px solid var(--line);
+                box-shadow: var(--shadow-md);
             }
-
-            .nav-toggle-label {
-                display: inline-flex;
-            }
+            .nav-links a { padding: 0.7rem 0.75rem; font-size: 0.95rem; }
+            #nav-toggle:checked ~ .nav-links { display: flex; }
         }
+
+        @media (max-width: 480px) {
+            .nav-cta { display: none; }
+            .brand-role { display: none; }
+        }
+
+        /* ========= LAYOUT ========= */
+        .page-shell { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+
+        main > section { padding: 5.5rem 0 1rem; animation: fadeInUp 0.6s ease-out backwards; }
+
+        .section-header { max-width: 720px; margin-bottom: 2.6rem; }
+
+        .section-kicker {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+        .section-kicker::before { content: '// '; color: var(--ink-3); }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            color: var(--ink);
+        }
+
+        .section-subtitle { margin-top: 0.8rem; font-size: 1.02rem; color: var(--ink-2); }
+
+        /* ========= BOTONES ========= */
+        .btn-primary, .btn-secondary, .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .btn-primary {
+            padding: 0.8rem 1.35rem;
+            color: #fff;
+            background: var(--accent);
+            box-shadow: 0 8px 22px rgba(47, 111, 237, 0.32);
+            border: none;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(47, 111, 237, 0.4); }
+
+        .btn-secondary {
+            padding: 0.78rem 1.3rem;
+            color: var(--ink);
+            background: var(--surface);
+            border: 1px solid var(--line-strong);
+        }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+        .btn-ghost {
+            padding: 0.45rem 0.1rem;
+            font-size: 0.88rem;
+            color: var(--accent);
+        }
+        .btn-ghost span { transition: transform 0.15s; }
+        .btn-ghost:hover span { transform: translate(3px, -3px); }
 
         /* ========= HERO ========= */
         .hero {
-            padding-top: 3.5rem;
+            padding-top: 4.5rem;
             display: grid;
-            grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
-            gap: 2.5rem;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            gap: 3.5rem;
             align-items: center;
-            animation: fadeInUp 0.7s ease-out both;
-        }
-
-        .hero-main {
-            max-width: 620px;
         }
 
         .hero-eyebrow {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            padding: 0.15rem 0.6rem;
-            border-radius: 999px;
-            background: rgba(0, 217, 255, 0.06);
-            border: 1px solid rgba(0, 217, 255, 0.35);
-            font-size: 0.75rem;
-            color: var(--primary);
-            margin-bottom: 0.9rem;
+            gap: 0.55rem;
+            padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+            border-radius: var(--radius-pill);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-sm);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink-2);
+            margin-bottom: 1.4rem;
         }
-
         .hero-eyebrow span {
-            width: 6px;
-            height: 6px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: var(--secondary);
+            background: var(--ok);
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+            animation: pulse 2.2s ease-in-out infinite;
         }
 
         .hero-title {
-            font-size: clamp(2.5rem, 4vw, 3.4rem);
+            font-size: clamp(2.3rem, 5vw, 3.6rem);
             font-weight: 800;
-            letter-spacing: -0.06em;
-            line-height: 1.05;
-            margin-bottom: 0.7rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--primary));
-            background-size: 260% 260%;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            color: var(--ink);
+            background: linear-gradient(120deg, var(--ink) 30%, var(--accent) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: gradientShift 6s ease infinite;
         }
 
         .hero-role {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.2rem;
+            margin-top: 1.1rem;
+            font-family: var(--mono);
+            font-size: 0.92rem;
+            color: var(--accent);
         }
 
-        .hero-description {
-            font-size: 0.98rem;
-            color: var(--text-secondary);
-            max-width: 540px;
-            margin-bottom: 1.6rem;
-        }
+        .hero-description { margin-top: 1rem; font-size: 1.05rem; color: var(--ink-2); max-width: 600px; }
 
-        .hero-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-bottom: 1.8rem;
-        }
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
 
         .tag-pill {
-            padding: 0.45rem 0.9rem;
-            border-radius: 999px;
-            border: 1px solid rgba(0, 217, 255, 0.3);
-            background: rgba(0, 217, 255, 0.06);
-            color: var(--primary);
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 500;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-pill);
+            background: var(--accent-soft);
+            color: var(--accent);
         }
 
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0.8rem;
+            margin-top: 1.8rem;
+            max-width: 560px;
         }
+        .hero-stat {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-stat strong {
+            display: block;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+        .hero-stat span { font-size: 0.78rem; color: var(--ink-3); line-height: 1.35; display: block; }
 
-        .btn-primary {
-            padding: 0.8rem 1.6rem;
-            border-radius: var(--radius-pill);
-            border: none;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #050716;
-            box-shadow: 0 14px 35px rgba(0, 217, 255, 0.45);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
-        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
-        .btn-primary:hover,
-        .btn-primary:focus-visible {
-            transform: translateY(-2px);
-            box-shadow: 0 18px 40px rgba(0, 217, 255, 0.6);
-        }
-
-        .btn-secondary {
-            padding: 0.8rem 1.5rem;
-            border-radius: var(--radius-pill);
-            border: 1px solid rgba(0, 217, 255, 0.4);
-            background: transparent;
-            color: var(--primary);
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            cursor: pointer;
-            transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-        }
-
-        .btn-secondary:hover,
-        .btn-secondary:focus-visible {
-            background: rgba(0, 217, 255, 0.08);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(0, 217, 255, 0.28);
-        }
-
-        .hero-aside {
-            justify-self: center;
-        }
+        .hero-aside { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
 
         .avatar-orbit {
             position: relative;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background:
-                radial-gradient(circle at 30% 0%, rgba(0, 217, 255, 0.5), transparent 60%),
-                radial-gradient(circle at 70% 100%, rgba(255, 0, 110, 0.4), transparent 60%),
-                #050716;
-            border: 2px solid rgba(0, 217, 255, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-soft);
-            animation: floatY 5s ease-in-out infinite;
-            overflow: hidden;
+            width: min(340px, 78vw);
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
         }
-
-        /* FOTO DEL PERFIL */
+        .avatar-orbit::before {
+            content: '';
+            position: absolute;
+            inset: 6%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            filter: blur(38px);
+            opacity: 0.28;
+        }
         .avatar-img {
-            width: 92%;
-            height: 92%;
+            position: relative;
+            width: 84%;
+            height: 84%;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(5, 7, 22, 0.9);
+            border: 6px solid var(--surface);
+            box-shadow: var(--shadow-md);
         }
-
         .orbit-ring {
             position: absolute;
-            inset: 15px;
+            inset: 0;
             border-radius: 50%;
-            border: 1px dashed rgba(255, 255, 255, 0.16);
-            pointer-events: none;
+            border: 1.5px dashed var(--line-strong);
+            animation: spin 40s linear infinite;
         }
-
         .orbit-dot {
             position: absolute;
-            width: 9px;
-            height: 9px;
+            top: 9%;
+            right: 13%;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
-            background: var(--primary);
-            box-shadow: 0 0 18px rgba(0, 217, 255, 0.9);
-            top: 10px;
-            right: 25%;
+            background: var(--accent-2);
+            border: 3px solid var(--surface);
+            box-shadow: 0 4px 12px rgba(18, 181, 166, 0.45);
         }
 
         .hero-meta {
-            margin-top: 1.5rem;
-            background: rgba(5, 7, 22, 0.8);
+            font-size: 0.85rem;
+            color: var(--ink-2);
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-            padding: 0.9rem 1rem;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-
-        .hero-meta strong {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        @media (max-width: 900px) {
-            .hero {
-                grid-template-columns: minmax(0, 1fr);
-                text-align: left;
-            }
-
-            .hero-main {
-                order: 2;
-            }
-
-            .hero-aside {
-                order: 1;
-                justify-self: flex-start;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .hero {
-                padding-top: 2.5rem;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .hero-aside {
-                justify-self: center;
-            }
+            padding: 0.75rem 1.1rem;
+            box-shadow: var(--shadow-sm);
+            max-width: 340px;
         }
 
         /* ========= SOBRE MÍ ========= */
-        #about {
-            margin-top: 1.5rem;
-        }
-
         .about-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.4fr);
-            gap: 2rem;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+            gap: 2.5rem;
+            align-items: start;
         }
+        .about-text p { color: var(--ink-2); font-size: 1.02rem; }
+        .about-text p + p { margin-top: 1rem; }
 
-        .about-text p {
-            color: var(--text-secondary);
-            font-size: 0.98rem;
-            margin-bottom: 1rem;
-        }
-
-        .about-meta {
-            display: grid;
-            gap: 1rem;
-        }
+        .about-meta { display: grid; gap: 0.9rem; }
 
         .info-card {
-            background: rgba(5, 7, 22, 0.9);
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-            padding: 1rem 1.1rem;
-            position: relative;
-            overflow: hidden;
+            padding: 1rem 1.15rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 3px solid var(--accent);
         }
-
-        .info-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(0, 217, 255, 0.18), transparent);
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            pointer-events: none;
-        }
-
-        .info-card:hover::before {
-            opacity: 0.18;
-        }
-
         .info-label {
-            font-size: 0.78rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: var(--primary);
-            margin-bottom: 0.25rem;
+            letter-spacing: 0.08em;
+            color: var(--ink-3);
         }
-
-        .info-value {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-primary);
-        }
-
-        .info-secondary {
-            font-size: 0.84rem;
-            color: var(--text-secondary);
-            margin-top: 0.1rem;
-        }
+        .info-value { font-weight: 700; margin-top: 0.15rem; }
+        .info-secondary { font-size: 0.85rem; color: var(--ink-2); }
 
         /* ========= SKILLS ========= */
-        #skills {
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-subtle);
-            background: radial-gradient(circle at top left, rgba(0, 217, 255, 0.08), transparent 60%),
-                radial-gradient(circle at bottom right, rgba(128, 0, 255, 0.1), transparent 60%),
-                rgba(5, 7, 22, 0.9);
-            margin-top: 3rem;
-            padding-inline: 1.9rem;
-        }
-
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.6rem;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
         }
-
         .skill-group {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-            padding: 1.25rem 1.3rem;
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
-            animation: fadeInUp 0.6s ease-out both;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1.25rem 1.35rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
         }
-
-        .skill-group:nth-child(2) {
-            animation-delay: 0.08s;
-        }
-
-        .skill-group:nth-child(3) {
-            animation-delay: 0.16s;
-        }
-
-        .skill-group:nth-child(4) {
-            animation-delay: 0.24s;
-        }
-
-        .skill-group:nth-child(5) {
-            animation-delay: 0.32s;
-        }
-
-        .skill-group:nth-child(6) {
-            animation-delay: 0.4s;
-        }
-
-        .skill-group:nth-child(7) {
-            animation-delay: 0.48s;
-        }
-
-        .skill-group:nth-child(8) {
-            animation-delay: 0.56s;
-        }
-
-        .skill-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 1rem;
-        }
-
-        .skill-name {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--primary);
-        }
-
+        .skill-group:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+        .skill-heading { margin-bottom: 0.85rem; }
+        .skill-name { font-weight: 700; font-size: 0.98rem; display: flex; align-items: center; gap: 0.6rem; }
         .skill-name span {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.7rem;
-            color: var(--secondary);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 0.1rem 0.45rem;
+            border-radius: 6px;
         }
-
-        .skill-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
+        .skill-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
         .skill-chip {
-            padding: 0.38rem 0.85rem;
-            border-radius: var(--radius-pill);
-            background: rgba(0, 217, 255, 0.06);
-            border: 1px solid rgba(0, 217, 255, 0.35);
             font-size: 0.8rem;
-            color: var(--text-primary);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            cursor: default;
-            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .skill-chip::before {
-            content: '</>';
-            font-family: 'Fira Code', monospace;
-            font-size: 0.7rem;
-            color: var(--primary);
-        }
-
-        .skill-chip:hover {
-            background: var(--primary);
-            color: #050716;
-            transform: translateY(-1px);
-            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.45);
+            padding: 0.25rem 0.65rem;
+            border-radius: 7px;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            color: var(--ink-2);
         }
 
         /* ========= EXPERIENCIA ========= */
-        #experience {
-            margin-top: 3rem;
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: 1.6rem;
-        }
-
+        .timeline { position: relative; display: grid; gap: 1.1rem; padding-left: 2rem; }
         .timeline::before {
             content: '';
             position: absolute;
-            top: 0.5rem;
-            bottom: 0.5rem;
-            left: 0.3rem;
+            left: 7px;
+            top: 8px;
+            bottom: 8px;
             width: 2px;
-            border-radius: 999px;
-            background: linear-gradient(to bottom, var(--primary), var(--secondary), transparent);
+            background: linear-gradient(var(--accent), var(--line));
+            border-radius: 2px;
         }
-
-        .xp-item {
-            position: relative;
-            margin-bottom: 1.9rem;
-        }
-
+        .xp-item { position: relative; }
         .xp-marker {
             position: absolute;
-            left: -0.1rem;
-            top: 0.5rem;
-            width: 10px;
-            height: 10px;
+            left: -2rem;
+            top: 1.45rem;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
-            background: var(--primary);
-            box-shadow: 0 0 12px rgba(0, 217, 255, 0.85);
+            background: var(--surface);
+            border: 3px solid var(--accent);
         }
-
+        .xp-item:first-child .xp-marker { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
         .xp-card {
-            margin-left: 1.4rem;
-            background: rgba(5, 7, 22, 0.96);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-            padding: 1.2rem 1.3rem;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
-            animation: fadeInUp 0.5s ease-out both;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 1.3rem 1.4rem;
+            box-shadow: var(--shadow-sm);
         }
-
-        .xp-card:nth-child(2) {
-            animation-delay: 0.1s;
-        }
-
         .xp-header {
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
-            gap: 0.6rem;
-            margin-bottom: 0.3rem;
+            align-items: flex-start;
+            gap: 0.5rem 1rem;
+            flex-wrap: wrap;
         }
-
-        .xp-title {
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
+        .xp-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
         .xp-period {
-            font-size: 0.78rem;
-            padding: 0.28rem 0.68rem;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--ink-2);
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            padding: 0.2rem 0.6rem;
             border-radius: var(--radius-pill);
-            background: rgba(0, 217, 255, 0.08);
-            color: var(--primary);
-            font-weight: 500;
+            white-space: nowrap;
         }
-
-        .xp-project {
-            font-size: 0.86rem;
-            color: var(--secondary);
-            margin-bottom: 0.6rem;
-        }
-
-        .xp-details {
-            list-style: none;
-        }
-
-        .xp-details li {
-            position: relative;
-            padding-left: 1.3rem;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.4rem;
-        }
-
+        .xp-project { margin-top: 0.3rem; font-size: 0.9rem; font-weight: 500; color: var(--accent); }
+        .xp-details { margin-top: 0.75rem; display: grid; gap: 0.4rem; }
+        .xp-details li { position: relative; padding-left: 1.1rem; font-size: 0.93rem; color: var(--ink-2); }
         .xp-details li::before {
-            content: '▹';
+            content: '';
             position: absolute;
             left: 0;
-            color: var(--primary);
-            font-size: 0.85rem;
+            top: 0.62em;
+            width: 6px;
+            height: 6px;
+            border-radius: 2px;
+            background: var(--accent-2);
         }
 
         /* ========= PROYECTOS ========= */
-        #projects {
-            margin-top: 3rem;
-        }
-
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 1.8rem;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 1.1rem;
         }
-
         .project-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-            padding: 1.5rem 1.4rem;
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--primary);
-            box-shadow: 0 22px 45px rgba(0, 217, 255, 0.25);
-        }
-
-        .project-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: var(--primary);
-        }
-
-        .project-name {
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        .project-desc {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
-
-        .tech-tag {
-            padding: 0.3rem 0.7rem;
-            border-radius: var(--radius-pill);
-            font-size: 0.78rem;
-            border: 1px solid rgba(128, 0, 255, 0.5);
-            color: var(--accent);
-            background: rgba(128, 0, 255, 0.12);
-        }
-
-        .project-cta {
-            margin-top: 0.5rem;
-        }
-
-        .btn-ghost {
-            padding: 0.45rem 0.9rem;
-            border-radius: var(--radius-pill);
-            border: 1px solid rgba(0, 217, 255, 0.4);
-            background: transparent;
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-weight: 500;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            cursor: pointer;
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-
-        .btn-ghost:hover,
-        .btn-ghost:focus-visible {
-            background: rgba(0, 217, 255, 0.09);
-            transform: translateX(2px);
-        }
-
-        /* ========= EDUCACIÓN & CERTIFICADOS ========= */
-        #education {
-            margin-top: 3rem;
-        }
-
-        .edu-main {
-            background: rgba(5, 7, 22, 0.96);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-strong);
-            padding: 1.6rem 1.5rem;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .edu-degree {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 0.2rem;
-        }
-
-        .edu-inst {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-
-        .edu-status {
-            margin-top: 0.7rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.38rem 0.8rem;
-            border-radius: var(--radius-pill);
-            background: rgba(0, 217, 255, 0.08);
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .certs-list {
-            margin-top: 1.6rem;
-        }
-
-        .certs-title {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: var(--text-secondary);
-            margin-bottom: 0.4rem;
-        }
-
-        .certs-hint {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.8rem;
-        }
-
-        .certs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 0.9rem;
-        }
-
-        /* Elementos clicables de certificado */
-        .cert-toggle {
-            display: none;
-        }
-
-        .cert-item {
-            background: rgba(15, 21, 53, 0.86);
-            border-radius: var(--radius-md);
-            border-left: 3px solid var(--secondary);
-            padding: 0.75rem 0.9rem;
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            cursor: pointer;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem;
+            box-shadow: var(--shadow-sm);
             position: relative;
             overflow: hidden;
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
         }
-
-        .cert-item::after {
-            content: 'Ver certificado';
+        .project-card::before {
+            content: '';
             position: absolute;
-            right: 0.8rem;
-            top: 0.65rem;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            opacity: 0;
+            transition: opacity 0.18s;
+        }
+        .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+        .project-card:hover::before { opacity: 1; }
+        .project-label {
+            font-family: var(--mono);
             font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--primary);
+            letter-spacing: 0.06em;
+            color: var(--accent);
         }
-
-        .cert-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
-            border-color: var(--primary);
+        .project-name { margin-top: 0.45rem; font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
+        .project-desc { margin-top: 0.6rem; font-size: 0.9rem; color: var(--ink-2); }
+        .project-tech { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+        .tech-tag {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            padding: 0.18rem 0.5rem;
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--ink-2);
+            border: 1px solid var(--line);
         }
+        .project-cta { margin-top: auto; padding-top: 1rem; }
 
-        /* Modal de certificado */
+        /* ========= FORMACIÓN ========= */
+        .edu-main {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 1.6rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .edu-degree { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; }
+        .edu-inst { color: var(--ink-2); margin-top: 0.15rem; }
+        .edu-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--navy);
+            background: var(--accent-soft);
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-pill);
+        }
+        .edu-status span { color: var(--accent-2); font-size: 0.7rem; }
+
+        .certs-list { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+        .certs-title { font-weight: 700; font-size: 1rem; }
+        .certs-hint { font-size: 0.85rem; color: var(--ink-3); margin: 0.2rem 0 1rem; }
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.75rem;
+        }
+        .cert-toggle { position: absolute; opacity: 0; pointer-events: none; }
+        .cert-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 92px;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--ink);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+        }
+        .cert-item::after {
+            content: 'Ver certificado \2197';
+            margin-top: 0.55rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--accent);
+        }
+        .cert-item:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+        .cert-toggle:focus-visible + .cert-item { outline: 2px solid var(--accent); outline-offset: 2px; }
+
         .cert-modal {
             position: fixed;
             inset: 0;
             display: none;
             align-items: center;
             justify-content: center;
-            background: rgba(5, 7, 22, 0.78);
-            backdrop-filter: blur(8px);
-            z-index: 1500;
+            padding: 1.25rem;
+            background: rgba(10, 16, 30, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
         }
-
+        .cert-toggle:checked + .cert-item + .cert-modal { display: flex; }
+        .cert-backdrop { position: absolute; inset: 0; cursor: pointer; }
         .cert-modal-card {
-            background: var(--bg-elevated);
+            position: relative;
+            width: min(760px, 100%);
+            max-height: 92vh;
+            overflow: auto;
+            background: var(--surface);
             border-radius: var(--radius-lg);
-            border: 1px solid var(--border-strong);
-            max-width: 720px;
-            width: calc(100% - 2rem);
-            padding: 1.5rem 1.4rem 1.2rem;
-            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.9);
-            animation: modalIn 0.28s ease-out both;
+            padding: 1.4rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            animation: modalIn 0.25s ease-out both;
         }
-
-        .cert-modal-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-        }
-
+        .cert-modal-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.9rem; padding-right: 1rem; }
         .cert-modal-img-wrap {
-            background: #000;
-            border-radius: 12px;
-            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--line);
             overflow: hidden;
-            max-height: 420px;
+            background: #fff;
         }
-
-        .cert-modal-img-wrap img {
-            width: 100%;
-            display: block;
-            object-fit: contain;
-        }
-
-        .cert-modal-caption {
-            margin-top: 0.6rem;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-
-        .cert-close {
-            margin-top: 0.8rem;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .cert-close span {
-            font-size: 0.9rem;
-        }
-
-        .cert-backdrop {
-            position: fixed;
-            inset: 0;
-            cursor: pointer;
-        }
-
-        /* CSS puro: mostrar modal cuando el checkbox está marcado */
-        #cert1:checked+label+.cert-modal,
-        #cert2:checked+label+.cert-modal,
-        #cert3:checked+label+.cert-modal {
-            display: flex;
-        }
+        .cert-modal-img-wrap img { width: 100%; height: auto; object-fit: contain; }
+        .cert-modal-caption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--ink-2); }
+        .cert-close { margin-top: 1rem; width: 100%; justify-content: center; }
 
         /* ========= IDIOMAS & INTERESES ========= */
-        .two-column {
-            display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
-            gap: 1.6rem;
-            margin-top: 1.5rem;
-        }
-
+        .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-top: 1.1rem; }
         .card {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-            padding: 1.4rem 1.3rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.5rem;
+            box-shadow: var(--shadow-sm);
         }
-
-        .card-title {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: var(--primary);
-            margin-bottom: 0.7rem;
-        }
-
-        .lang-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 0.4rem;
-        }
-
-        .lang-name {
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
+        .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .lang-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .lang-name { font-weight: 600; }
         .lang-level {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-        }
-
-        .lang-note {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-        }
-
-        .pill-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .pill {
-            padding: 0.4rem 0.9rem;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 0.2rem 0.6rem;
             border-radius: var(--radius-pill);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            background: rgba(5, 7, 22, 0.9);
+        }
+        .lang-note { margin-top: 0.5rem; font-size: 0.88rem; color: var(--ink-2); }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .pill {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--line-strong);
+            color: var(--ink-2);
+            background: var(--surface);
         }
 
         /* ========= CONTACTO ========= */
-        #contact {
-            margin-top: 3rem;
-        }
-
+        #contact { padding-bottom: 4rem; }
         .contact-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr);
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
             gap: 2rem;
+            align-items: start;
         }
-
-        .contact-text p {
-            color: var(--text-secondary);
-            font-size: 0.96rem;
-            margin-bottom: 0.9rem;
-        }
-
+        .contact-text > p { color: var(--ink-2); }
+        .contact-text > p + p { margin-top: 0.9rem; }
         .contact-details {
-            margin-top: 0.5rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.6rem;
         }
-
         .contact-item {
-            display: flex;
-            gap: 0.7rem;
-            align-items: baseline;
-            margin-bottom: 0.6rem;
-            font-size: 0.9rem;
-        }
-
-        .contact-label {
-            font-weight: 600;
-            min-width: 80px;
-            color: var(--primary);
-            font-size: 0.85rem;
-        }
-
-        .contact-value a {
-            color: var(--text-secondary);
-            text-decoration: none;
-        }
-
-        .contact-value a:hover,
-        .contact-value a:focus-visible {
-            color: var(--primary);
-            text-decoration: underline;
-        }
-
-        .contact-card {
-            background: rgba(5, 7, 22, 0.96);
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
-            padding: 1.4rem 1.3rem;
-            box-shadow: var(--shadow-soft);
+            padding: 0.85rem 1rem;
+            box-shadow: var(--shadow-sm);
+            min-width: 0;
         }
+        .contact-label {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-3);
+        }
+        .contact-value { font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
+        .contact-value a { color: var(--accent); }
+        .contact-value a:hover { text-decoration: underline; }
+        .contact-card {
+            background: linear-gradient(160deg, var(--navy), #2a4f86);
+            color: #e8eef9;
+            border-radius: var(--radius-lg);
+            padding: 1.6rem;
+            box-shadow: var(--shadow-md);
+        }
+        .contact-card .card-title { color: #fff; }
+        .contact-card .lang-note, .contact-hint { color: rgba(232, 238, 249, 0.82); }
+        .contact-card .pill { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+        .contact-hint { margin-top: 1rem; font-size: 0.85rem; }
 
-        .contact-hint {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-top: 0.6rem;
+        @media (prefers-color-scheme: dark) {
+            .contact-card { background: linear-gradient(160deg, #1a2c4e, #223a66); }
         }
 
         /* ========= FOOTER ========= */
-        footer {
-            border-top: 1px solid var(--border-subtle);
-            padding: 1.5rem 1.5rem 2.3rem;
-            margin-top: 2rem;
-        }
-
+        footer { border-top: 1px solid var(--line); margin-top: 3rem; }
         .footer-inner {
-            max-width: 1200px;
+            max-width: 1140px;
             margin: 0 auto;
+            padding: 1.6rem 1.5rem;
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
             justify-content: space-between;
-            gap: 0.9rem;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            font-size: 0.83rem;
+            color: var(--ink-3);
         }
+        .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.78rem; }
+        .footer-links a:hover { color: var(--accent); }
 
-        .footer-links a {
-            color: var(--primary);
-            text-decoration: none;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.78rem;
-        }
+        /* ========= ANIMACIONES ========= */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0.06); } }
 
-        .footer-links a+a {
-            margin-left: 0.75rem;
-        }
-
-        .footer-links a:hover,
-        .footer-links a:focus-visible {
-            text-decoration: underline;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
         }
 
         /* ========= RESPONSIVE ========= */
-        @media (max-width: 800px) {
-
-            .about-layout,
-            .contact-grid,
-            .two-column {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            #skills {
-                padding-inline: 1.4rem;
-            }
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 3rem; }
+            .hero-aside { order: -1; }
+            .avatar-orbit { width: min(260px, 70vw); }
+            .about-layout, .contact-grid { grid-template-columns: 1fr; }
+            main > section { padding-top: 4.2rem; }
         }
 
-        @media (max-width: 480px) {
-            .page-shell {
-                padding-inline: 1.1rem;
-            }
-
-            .nav-bar {
-                padding-inline: 1.1rem;
-            }
-
-            #skills {
-                padding-inline: 1.2rem;
-            }
+        @media (max-width: 600px) {
+            .page-shell { padding: 0 1.1rem; }
+            .hero-stats { grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+            .hero-stat { padding: 0.7rem 0.6rem; }
+            .hero-stat strong { font-size: 1.2rem; }
+            .two-column, .contact-details { grid-template-columns: 1fr; }
+            .timeline { padding-left: 1.6rem; }
+            .xp-marker { left: -1.6rem; }
+            .hero-actions > a { flex: 1 1 auto; justify-content: center; }
         }
     </style>
 </head>
@@ -1342,7 +865,7 @@
                 <div class="brand-mark">ID</div>
                 <div class="brand-text">
                     <span class="brand-name">Izurieta Daniel</span>
-                    <span class="brand-role">Ingeniero en Software</span>
+                    <span class="brand-role">Ingeniero de Software</span>
                 </div>
             </div>
 
@@ -1361,8 +884,7 @@
                 <a href="#contact">Contacto</a>
             </nav>
 
-            <!-- Descargar CV: pon tu archivo como cv.pdf en la misma carpeta -->
-            <a href="CV_Izurieta_Daniel.pdf" download="CV-Izurieta-Freire-Kevin-Daniel.pdf" class="nav-cta">
+            <a href="CV_Izurieta_Daniel.pdf" download="CV-Kevin-Daniel-Izurieta-Freire.pdf" class="nav-cta">
                 <span>CV</span> Descargar
             </a>
         </div>
@@ -1374,25 +896,32 @@
             <div class="hero-main">
                 <div class="hero-eyebrow">
                     <span></span>
-                    Disponible para proyectos web y móviles
+                    Asistente de TICs · Cooperativa Sisa
                 </div>
                 <h1 id="hero-heading" class="hero-title">
-                    Construyo experiencias web y móviles con enfoque en detalle.
+                    Desarrollo sistemas web, móviles y de IA que resuelven problemas reales.
                 </h1>
                 <p class="hero-role">
-                    Ingeniero en Software · Desarrollo web y móvil · IA aplicada
+                    Ingeniero de Software · Desarrollo full-stack · IA aplicada
                 </p>
                 <p class="hero-description">
-                    Soy Kevin Daniel Izurieta Freire, ingeniero en software en etapa de tesis en la Universidad Técnica
-                    de Ambato. Me especializo en desarrollo front-end, aplicaciones móviles híbridas y soluciones
-                    backend escalables, conectando la experiencia del usuario con arquitecturas bien diseñadas.
+                    Soy Kevin Daniel Izurieta Freire, Ingeniero de Software por la Universidad Técnica de Ambato.
+                    Trabajo como Asistente de TICs en la Cooperativa Sisa, donde desarrollo el sistema que verifica la
+                    información regulatoria que se reporta a la SEPS. Construyo soluciones de extremo a extremo con
+                    Angular, FastAPI, ASP.NET Core, Python y PostgreSQL.
                 </p>
 
                 <div class="hero-tags">
-                    <span class="tag-pill">Front-end</span>
+                    <span class="tag-pill">Full-stack</span>
+                    <span class="tag-pill">Sector cooperativo</span>
+                    <span class="tag-pill">Visión por computador</span>
                     <span class="tag-pill">Desarrollo móvil</span>
-                    <span class="tag-pill">Inteligencia Artificial</span>
-                    <span class="tag-pill">Arquitectura de software</span>
+                </div>
+
+                <div class="hero-stats" aria-label="Datos destacados">
+                    <div class="hero-stat"><strong>350+</strong><span>controles de validación en el Sistema SEPS</span></div>
+                    <div class="hero-stat"><strong>13</strong><span>estructuras regulatorias de la SEPS</span></div>
+                    <div class="hero-stat"><strong>99</strong><span>pruebas automatizadas en la tesis</span></div>
                 </div>
 
                 <div class="hero-actions">
@@ -1405,7 +934,7 @@
                         <span>→</span>
                     </a>
                     <!-- Botón extra para descargar CV también desde el Hero -->
-                    <a href="CV_Izurieta_Daniel.pdf" download="CV-Izurieta-Freire-Kevin-Daniel.pdf" class="btn-secondary">
+                    <a href="CV_Izurieta_Daniel.pdf" download="CV-Kevin-Daniel-Izurieta-Freire.pdf" class="btn-secondary">
                         Descargar CV
                         <span>⤓</span>
                     </a>
@@ -1414,14 +943,13 @@
 
             <aside class="hero-aside" aria-label="Fotografía de perfil">
                 <div class="avatar-orbit">
-                    <!-- Reemplaza 'kevin-foto.jpg' por la ruta de tu foto -->
-                    <img src="Gemini_Generated_Image_8eisv98eisv98eis.png" alt="Foto de Kevin Daniel Izurieta" class="avatar-img" />
+                    <img src="foto-perfil.jpg" alt="Foto de Kevin Daniel Izurieta Freire" class="avatar-img" />
                     <div class="orbit-ring"></div>
                     <div class="orbit-dot"></div>
                 </div>
                 <div class="hero-meta">
-                    <strong>Ubicación:</strong> Santa Rosa, Ecuador · <strong>Rol actual:</strong> Estudiante –
-                    Desarrollo de tesis
+                    <strong>Ubicación:</strong> Ambato, Ecuador · <strong>Rol actual:</strong> Asistente de TICs –
+                    Cooperativa Sisa
                 </div>
             </aside>
         </section>
@@ -1431,7 +959,7 @@
             <div class="section-header">
                 <div class="section-kicker">Sobre mí</div>
                 <h2 id="about-heading" class="section-title">
-                    Ingeniero en Software
+                    Ingeniero de Software
                 </h2>
                 <p class="section-subtitle">
                     Combino una base sólida en ingeniería con experiencia práctica en proyectos reales para
@@ -1447,33 +975,33 @@
                         manteniendo un equilibrio entre rendimiento, mantenibilidad y experiencia de usuario.
                     </p>
                     <p>
-                        Actualmente curso la etapa de tesis en la carrera de <strong>Ingeniería en Software</strong> en
-                        la <strong>Universidad Técnica de Ambato</strong>. Mi objetivo a corto plazo es culminar con
-                        éxito la tesis, consolidando un proyecto que combine desarrollo web/móvil con componentes
-                        inteligentes.
+                        En la <strong>Cooperativa Sisa</strong> desarrollo, como único desarrollador, el
+                        <strong>Sistema de Verificación SEPS</strong>: una plataforma web en producción que valida las
+                        estructuras regulatorias antes de su envío a la Superintendencia de Economía Popular y Solidaria,
+                        con actas en PDF, reportes en Excel y control de usuarios y permisos.
                     </p>
                     <p>
-                        He trabajado en soluciones para inventarios, sistemas administrativos contables y aplicaciones
-                        SaaS orientadas a cooperativas, integrando herramientas como <strong>Angular, Ionic, Firebase,
-                            Node.js</strong> y servicios en la nube.
+                        Como tesis de grado construí para la misma cooperativa un <strong>sistema de videovigilancia
+                        inteligente</strong> que detecta amenazas en cámaras IP con un modelo YOLOv8 y notifica en tiempo
+                        real. También he desarrollado soluciones freelance de control de acceso con reconocimiento facial.
                     </p>
                 </div>
 
                 <div class="about-meta">
                     <div class="info-card">
                         <div class="info-label">Nombre</div>
-                        <div class="info-value">Izurieta Freire Kevin Daniel </div>
-                        <div class="info-secondary">Ingeniero en Software · 1999-01-18</div>
+                        <div class="info-value">Kevin Daniel Izurieta Freire</div>
+                        <div class="info-secondary">Ingeniero de Software · Universidad Técnica de Ambato</div>
                     </div>
                     <div class="info-card">
                         <div class="info-label">Estado actual</div>
-                        <div class="info-value">Estudiante – Desarrollo de tesis</div>
-                        <div class="info-secondary">Universidad Técnica de Ambato</div>
+                        <div class="info-value">Asistente de TICs</div>
+                        <div class="info-secondary">Cooperativa Sisa · desde noviembre de 2026</div>
                     </div>
                     <div class="info-card">
                         <div class="info-label">Intereses</div>
-                        <div class="info-value">Front-end · Desarrollo móvil · Inteligencia Artificial</div>
-                        <div class="info-secondary">Enfocado en desarrollo web y móvil con mirada a IA aplicada</div>
+                        <div class="info-value">Full-stack · Desarrollo móvil · Inteligencia Artificial</div>
+                        <div class="info-secondary">Software con impacto real en organizaciones</div>
                     </div>
                 </div>
             </div>
@@ -1487,8 +1015,8 @@
                     Tecnologías y herramientas que uso
                 </h2>
                 <p class="section-subtitle">
-                    Un stack centrado en desarrollo front-end, aplicaciones móviles híbridas y backend en Node.js,
-                    complementado con herramientas modernas de build, DevOps y control de versiones.
+                    Un stack full-stack: Angular en el front-end, backends en Python, .NET y Node.js, bases de datos
+                    PostgreSQL, apps móviles híbridas e inteligencia artificial aplicada.
                 </p>
             </div>
 
@@ -1499,8 +1027,8 @@
                     </div>
                     <div class="skill-chips">
                         <span class="skill-chip">Angular</span>
-                        <span class="skill-chip">Ionic</span>
                         <span class="skill-chip">React</span>
+                        <span class="skill-chip">RxJS</span>
                         <span class="skill-chip">Tailwind CSS</span>
                         <span class="skill-chip">HTML5</span>
                         <span class="skill-chip">CSS3</span>
@@ -1515,10 +1043,13 @@
                         <span class="skill-name"><span>02</span> Backend</span>
                     </div>
                     <div class="skill-chips">
-                        <span class="skill-chip">Node.js</span>
+                        <span class="skill-chip">FastAPI</span>
+                        <span class="skill-chip">ASP.NET Core</span>
                         <span class="skill-chip">NestJS</span>
+                        <span class="skill-chip">Node.js</span>
                         <span class="skill-chip">APIs REST</span>
-                        <span class="skill-chip">Firebase (backend as a service)</span>
+                        <span class="skill-chip">SignalR</span>
+                        <span class="skill-chip">JWT</span>
                     </div>
                 </article>
 
@@ -1527,9 +1058,9 @@
                         <span class="skill-name"><span>03</span> Mobile / Híbrido</span>
                     </div>
                     <div class="skill-chips">
-                        <span class="skill-chip">Ionic</span>
                         <span class="skill-chip">Ionic + Capacitor</span>
-                        <span class="skill-chip">Apps web y móviles</span>
+                        <span class="skill-chip">Flutter</span>
+                        <span class="skill-chip">Android</span>
                     </div>
                 </article>
 
@@ -1538,8 +1069,10 @@
                         <span class="skill-name"><span>04</span> Lenguajes</span>
                     </div>
                     <div class="skill-chips">
-                        <span class="skill-chip">Java</span>
                         <span class="skill-chip">Python</span>
+                        <span class="skill-chip">Java</span>
+                        <span class="skill-chip">Dart</span>
+                        <span class="skill-chip">SQL</span>
                         <span class="skill-chip">C</span>
                         <span class="skill-chip">C++</span>
                         <span class="skill-chip">C#</span>
@@ -1567,6 +1100,7 @@
                         <span class="skill-chip">GitHub Actions</span>
                         <span class="skill-chip">Vercel</span>
                         <span class="skill-chip">GitHub Pages</span>
+                        <span class="skill-chip">Linux (Ubuntu)</span>
                     </div>
                 </article>
 
@@ -1577,18 +1111,22 @@
                     <div class="skill-chips">
                         <span class="skill-chip">Git</span>
                         <span class="skill-chip">GitHub</span>
+                        <span class="skill-chip">Gitflow + Pull Requests</span>
                     </div>
                 </article>
 
                 <article class="skill-group">
                     <div class="skill-heading">
-                        <span class="skill-name"><span>08</span> Otros</span>
+                        <span class="skill-name"><span>08</span> Datos e IA</span>
                     </div>
                     <div class="skill-chips">
-                        <span class="skill-chip">Diseño de arquitectura front-end</span>
-                        <span class="skill-chip">Optimización de rendimiento</span>
-                        <span class="skill-chip">Integración con APIs REST</span>
-                        <span class="skill-chip">Firebase (base de datos)</span>
+                        <span class="skill-chip">PostgreSQL</span>
+                        <span class="skill-chip">Supabase</span>
+                        <span class="skill-chip">Firebase</span>
+                        <span class="skill-chip">YOLOv8</span>
+                        <span class="skill-chip">scikit-learn</span>
+                        <span class="skill-chip">pandas</span>
+                        <span class="skill-chip">pytest</span>
                     </div>
                 </article>
             </div>
@@ -1599,11 +1137,11 @@
             <div class="section-header">
                 <div class="section-kicker">Experiencia</div>
                 <h2 id="experience-heading" class="section-title">
-                    Experiencia profesional y de vinculación
+                    Experiencia profesional
                 </h2>
                 <p class="section-subtitle">
-                    He participado en proyectos reales que combinan backend optimizado, interfaces web y móviles, y
-                    soporte directo a usuarios finales.
+                    Del primer periodo de prácticas a un sistema en producción: proyectos reales para cooperativas,
+                    empresas y organizaciones comunitarias.
                 </p>
             </div>
 
@@ -1612,20 +1150,15 @@
                     <div class="xp-marker"></div>
                     <div class="xp-card">
                         <div class="xp-header">
-                            <h3 class="xp-title">Programador Backend (Vinculación)</h3>
-                            <span class="xp-period">abr 2025 – jul 2025</span>
+                            <h3 class="xp-title">Asistente de TICs — Cooperativa Sisa</h3>
+                            <span class="xp-period">nov 2026 – actualidad</span>
                         </div>
-                        <p class="xp-project">
-                            Sistema Integrado Administrativo Contable para la Junta Administradora de Agua Potable
-                            Miñarica San Vicente Yaculoma y Bellavista el Rosario, Santa Rosa.
-                        </p>
+                        <p class="xp-project">Sistema de Verificación SEPS (Angular 22 · FastAPI · PostgreSQL).</p>
                         <ul class="xp-details">
-                            <li>Diseño y desarrollo de servicios backend optimizados para integrarse con sistemas
-                                existentes.</li>
-                            <li>Optimización del rendimiento de las aplicaciones backend y respuesta a requerimientos
-                                funcionales.</li>
-                            <li>Trabajo conjunto con equipos front-end para mejorar la experiencia del usuario final.
-                            </li>
+                            <li>Diseño y desarrollo, como único desarrollador, de la plataforma que valida las estructuras regulatorias antes de su envío a la SEPS; desplegada en el servidor de producción (Ubuntu).</li>
+                            <li>Validaciones para 13 estructuras con más de 350 controles basados en los manuales oficiales y cuadre contable contra el balance; liberación progresiva por versiones.</li>
+                            <li>Actas en PDF, reportes en Excel, expediente digital y gestión de usuarios, roles y permisos.</li>
+                            <li>Gitflow con Pull Requests, versionado semántico y resguardo de los datos personales de los socios.</li>
                         </ul>
                     </div>
                 </article>
@@ -1634,14 +1167,61 @@
                     <div class="xp-marker"></div>
                     <div class="xp-card">
                         <div class="xp-header">
-                            <h3 class="xp-title">Freelance — Cooperativa SISA (Prácticas Universitarias)</h3>
+                            <h3 class="xp-title">Prácticas preprofesionales (2.º periodo) — Cooperativa Sisa</h3>
+                            <span class="xp-period">ago 2026 – oct 2026</span>
+                        </div>
+                        <p class="xp-project">Sistema de Seguridad Inteligente Sisa (tesis de grado).</p>
+                        <ul class="xp-details">
+                            <li>Detección de amenazas en cámaras IP con un modelo YOLOv8 entrenado y reglas de negocio configurables.</li>
+                            <li>Notificaciones en tiempo real con ASP.NET Core y SignalR hacia un panel web en Angular.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="xp-item">
+                    <div class="xp-marker"></div>
+                    <div class="xp-card">
+                        <div class="xp-header">
+                            <h3 class="xp-title">Desarrollador Full-Stack (Freelance) — Xtreme Gym, Ambato</h3>
+                            <span class="xp-period">jun 2026 – oct 2026</span>
+                        </div>
+                        <p class="xp-project">Sistema administrativo web y app móvil de control de acceso.</p>
+                        <ul class="xp-details">
+                            <li>Panel web en Angular con registro de clientes y control de ingreso por reconocimiento facial (face-api.js).</li>
+                            <li>App móvil Ionic + Capacitor con códigos de acceso de uso único.</li>
+                            <li>Backend en NestJS como capa intermedia segura hacia Supabase.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="xp-item">
+                    <div class="xp-marker"></div>
+                    <div class="xp-card">
+                        <div class="xp-header">
+                            <h3 class="xp-title">Prácticas preprofesionales (1.er periodo) — Cooperativa Sisa</h3>
                             <span class="xp-period">sep 2025 – dic 2025</span>
                         </div>
-                        <p class="xp-project">Prácticas de 3 meses, lunes a viernes.</p>
+                        <p class="xp-project">Desarrollo y soporte de la plataforma interna.</p>
                         <ul class="xp-details">
                             <li>Desarrollo de módulos nuevos y mantenimiento de la plataforma existente.</li>
                             <li>Mejoras de usabilidad y soporte técnico a usuarios internos.</li>
                             <li>Implementación de componentes móviles y web para optimizar flujos internos.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="xp-item">
+                    <div class="xp-marker"></div>
+                    <div class="xp-card">
+                        <div class="xp-header">
+                            <h3 class="xp-title">Programador Backend (Vinculación UTA)</h3>
+                            <span class="xp-period">abr 2025 – jul 2025</span>
+                        </div>
+                        <p class="xp-project">Sistema Integrado Administrativo Contable para la Junta Administradora de Agua Potable Miñarica San Vicente Yaculoma y Bellavista el Rosario, Santa Rosa.</p>
+                        <ul class="xp-details">
+                            <li>Diseño y desarrollo de servicios backend optimizados para integrarse con sistemas existentes.</li>
+                            <li>Optimización del rendimiento de las aplicaciones backend y respuesta a requerimientos funcionales.</li>
+                            <li>Trabajo conjunto con equipos front-end para mejorar la experiencia del usuario final.</li>
                         </ul>
                     </div>
                 </article>
@@ -1656,18 +1236,41 @@
                     Proyectos destacados
                 </h2>
                 <p class="section-subtitle">
-                    Una selección de proyectos que reflejan mi enfoque en soluciones aplicadas: desde predicción
-                    deportiva con IA hasta sistemas SaaS para cooperativas.
+                    Una selección de proyectos que reflejan mi enfoque en soluciones aplicadas: desde visión por
+                    computador para seguridad hasta predicción deportiva con IA.
                 </p>
             </div>
 
             <div class="projects-grid">
                 <article class="project-card">
+                    <div class="project-label">Tesis · Visión por computador</div>
+                    <h3 class="project-name">Sistema de Seguridad Inteligente Sisa</h3>
+                    <p class="project-desc">
+                        Microservicio en Python que analiza las cámaras IP con un modelo YOLOv8 propio (armas, rostro
+                        cubierto, intrusos fuera de horario), API en ASP.NET Core con JWT y alertas en tiempo real con
+                        SignalR hacia un panel en Angular. 99 pruebas automatizadas.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">YOLOv8</span>
+                        <span class="tech-tag">ASP.NET Core</span>
+                        <span class="tech-tag">Angular</span>
+                    </div>
+                    <div class="project-cta">
+                        <a class="btn-ghost" href="https://github.com/DanielXIzurietaXFreire/IAS-MICRO-SERVICIO-IA"
+                            target="_blank" rel="noreferrer" aria-label="Ver el código del sistema de seguridad inteligente">
+                            Ver código
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-card">
                     <div class="project-label">IA · Machine Learning</div>
                     <h3 class="project-name">Aplicación de Predicción de Fútbol con IA</h3>
                     <p class="project-desc">
-                        Sistema de predicción deportiva que utiliza modelos de Machine Learning entrenados con Python.
-                        Permite estimar resultados de partidos a partir de datos históricos y variables clave.
+                        API en FastAPI con un modelo Random Forest y ratings Elo, entrenado con datos históricos de
+                        partidos para estimar resultados.
                     </p>
                     <div class="project-tech">
                         <span class="tech-tag">Python</span>
@@ -1675,9 +1278,9 @@
                         <span class="tech-tag">Análisis de datos</span>
                     </div>
                     <div class="project-cta">
-                        <a class="btn-ghost" href="#"
-                            aria-label="Ver más sobre la aplicación de predicción de fútbol con IA">
-                            Ver más
+                        <a class="btn-ghost" href="https://github.com/DanielXIzurietaXFreire/IA-Fut" target="_blank"
+                            rel="noreferrer" aria-label="Ver el código de la aplicación de predicción de fútbol con IA">
+                            Ver código
                             <span>↗</span>
                         </a>
                     </div>
@@ -1696,8 +1299,9 @@
                         <span class="tech-tag">Ionic</span>
                     </div>
                     <div class="project-cta">
-                        <a class="btn-ghost" href="#" aria-label="Ver más sobre el sistema de inventario móvil">
-                            Ver más
+                        <a class="btn-ghost" href="https://github.com/DanielXIzurietaXFreire/StockMaster" target="_blank"
+                            rel="noreferrer" aria-label="Ver el código del sistema de inventario móvil">
+                            Ver código
                             <span>↗</span>
                         </a>
                     </div>
@@ -1731,7 +1335,7 @@
             <div class="section-header">
                 <div class="section-kicker">Formación</div>
                 <h2 id="education-heading" class="section-title">
-                    Formación académica y certificaciones
+                    Formación académica y cursos
                 </h2>
                 <p class="section-subtitle">
                     Un perfil académico alineado con la ingeniería de software, complementado con conferencias y cursos
@@ -1740,15 +1344,15 @@
             </div>
 
             <div class="edu-main">
-                <h3 class="edu-degree">Ingeniero en Software</h3>
+                <h3 class="edu-degree">Ingeniería de Software · 2019 – 2026</h3>
                 <p class="edu-inst">Universidad Técnica de Ambato</p>
                 <div class="edu-status">
                     <span>●</span>
-                    Estudiante – Desarrollo de tesis
+                    Título de Ingeniero de Software en trámite
                 </div>
 
                 <div class="certs-list">
-                    <div class="certs-title">Certificados académicos</div>
+                    <div class="certs-title">Cursos y certificados</div>
                     <p class="certs-hint">
                         Haz clic sobre cada certificado para ver la imagen en grande.
                     </p>
@@ -1766,8 +1370,7 @@
                                     V Conference on Computer Science, Electronics and Industrial Engineering (CSEI 2023)
                                 </h4>
                                 <div class="cert-modal-img-wrap">
-                                    <!-- Reemplaza la ruta con la imagen real de tu certificado -->
-                                    <img src="cert-csei-2023.jpg"
+                                                                        <img src="cert-csei-2023.jpg"
                                         alt="Certificado CSEI 2023 de Kevin Daniel Izurieta" />
                                 </div>
                                 <p class="cert-modal-caption">
@@ -1794,13 +1397,12 @@
                                     Engineering (40 horas)
                                 </h4>
                                 <div class="cert-modal-img-wrap">
-                                    <!-- Reemplaza la ruta con la imagen real de tu certificado -->
-                                    <img src="cert-emerging-frontiers.jpg"
+                                                                        <img src="cert-emerging-frontiers.jpg"
                                         alt="Certificado Emerging Research Frontiers de Kevin Daniel Izurieta" />
                                 </div>
                                 <p class="cert-modal-caption">
-                                    Certificado por la participación en Emerging Research Frontiers in Computer Science,
-                                    Electronics and Industrial Engineering (40 horas).
+                                    Curso de 40 horas aprobado en el marco del CSEI 2023 · Universidad Técnica de Ambato
+                                    (FISEI) · noviembre de 2023.
                                 </p>
                                 <label for="cert2" class="btn-primary cert-close">
                                     <span>Cerrar</span>
@@ -1820,15 +1422,106 @@
                                     Fundamentos de Python 2
                                 </h4>
                                 <div class="cert-modal-img-wrap">
-                                    <!-- Reemplaza la ruta con la imagen real de tu certificado -->
-                                    <img src="cert-python2.jpg"
+                                                                        <img src="cert-python2.jpg"
                                         alt="Certificado Fundamentos de Python 2 de Kevin Daniel Izurieta" />
                                 </div>
                                 <p class="cert-modal-caption">
-                                    Certificación en Fundamentos de Python 2, reforzando la base en programación y
-                                    análisis de problemas con Python.
+                                    Curso Python Essentials 2 (Fundamentos de Python 2) · Cisco Networking Academy y
+                                    OpenEDG Python Institute · septiembre de 2025.
                                 </p>
                                 <label for="cert3" class="btn-primary cert-close">
+                                    <span>Cerrar</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Certificado 4 -->
+                        <input type="checkbox" id="cert4" class="cert-toggle" />
+                        <label for="cert4" class="cert-item">
+                            C++ Essentials 1
+                        </label>
+                        <div class="cert-modal">
+                            <label for="cert4" class="cert-backdrop"></label>
+                            <div class="cert-modal-card" role="dialog" aria-modal="true" aria-labelledby="cert4-title">
+                                <h4 id="cert4-title" class="cert-modal-title">
+                                    C++ Essentials 1
+                                </h4>
+                                <div class="cert-modal-img-wrap">
+                                    <img src="cert-cpp1.jpg" alt="Certificado C++ Essentials 1 de Kevin Daniel Izurieta Freire" />
+                                </div>
+                                <p class="cert-modal-caption">
+                                    Curso C++ Essentials 1 · Cisco Networking Academy · diciembre de 2025.
+                                </p>
+                                <label for="cert4" class="btn-primary cert-close">
+                                    <span>Cerrar</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Certificado 5 -->
+                        <input type="checkbox" id="cert5" class="cert-toggle" />
+                        <label for="cert5" class="cert-item">
+                            Introducción a Cisco Packet Tracer
+                        </label>
+                        <div class="cert-modal">
+                            <label for="cert5" class="cert-backdrop"></label>
+                            <div class="cert-modal-card" role="dialog" aria-modal="true" aria-labelledby="cert5-title">
+                                <h4 id="cert5-title" class="cert-modal-title">
+                                    Introducción a Cisco Packet Tracer
+                                </h4>
+                                <div class="cert-modal-img-wrap">
+                                    <img src="cert-packet-tracer-intro.jpg" alt="Certificado Introducción a Cisco Packet Tracer de Kevin Daniel Izurieta Freire" />
+                                </div>
+                                <p class="cert-modal-caption">
+                                    Curso · Cisco Networking Academy · noviembre de 2022.
+                                </p>
+                                <label for="cert5" class="btn-primary cert-close">
+                                    <span>Cerrar</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Certificado 6 -->
+                        <input type="checkbox" id="cert6" class="cert-toggle" />
+                        <label for="cert6" class="cert-item">
+                            Exploración de redes con Cisco Packet Tracer
+                        </label>
+                        <div class="cert-modal">
+                            <label for="cert6" class="cert-backdrop"></label>
+                            <div class="cert-modal-card" role="dialog" aria-modal="true" aria-labelledby="cert6-title">
+                                <h4 id="cert6-title" class="cert-modal-title">
+                                    Exploración de redes con Cisco Packet Tracer
+                                </h4>
+                                <div class="cert-modal-img-wrap">
+                                    <img src="cert-packet-tracer-redes.jpg" alt="Certificado Exploración de redes con Cisco Packet Tracer de Kevin Daniel Izurieta Freire" />
+                                </div>
+                                <p class="cert-modal-caption">
+                                    Curso · Cisco Networking Academy · noviembre de 2022.
+                                </p>
+                                <label for="cert6" class="btn-primary cert-close">
+                                    <span>Cerrar</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Certificado 7 -->
+                        <input type="checkbox" id="cert7" class="cert-toggle" />
+                        <label for="cert7" class="cert-item">
+                            Exploración de IoT con Cisco Packet Tracer
+                        </label>
+                        <div class="cert-modal">
+                            <label for="cert7" class="cert-backdrop"></label>
+                            <div class="cert-modal-card" role="dialog" aria-modal="true" aria-labelledby="cert7-title">
+                                <h4 id="cert7-title" class="cert-modal-title">
+                                    Exploración de IoT con Cisco Packet Tracer
+                                </h4>
+                                <div class="cert-modal-img-wrap">
+                                    <img src="cert-packet-tracer-iot.jpg" alt="Certificado Exploración de IoT con Cisco Packet Tracer de Kevin Daniel Izurieta Freire" />
+                                </div>
+                                <p class="cert-modal-caption">
+                                    Curso · Cisco Networking Academy · noviembre de 2022.
+                                </p>
+                                <label for="cert7" class="btn-primary cert-close">
                                     <span>Cerrar</span>
                                 </label>
                             </div>
@@ -1846,8 +1539,8 @@
                         <span class="lang-level">Nivel B1</span>
                     </div>
                     <p class="lang-note">
-                        Aprobado por la Universidad · Competencia para lectura técnica, documentación y comunicaciones
-                        básicas.
+                        Requisito de titulación de la Universidad Técnica de Ambato · Lectura técnica, documentación y
+                        comunicación básica.
                     </p>
                 </div>
 
@@ -1857,10 +1550,10 @@
                         Mis intereses me ayudan a decidir en qué tipo de proyectos quiero seguir creciendo.
                     </p>
                     <div class="pill-row">
-                        <span class="pill">Front-end</span>
+                        <span class="pill">Desarrollo full-stack</span>
                         <span class="pill">Desarrollo móvil</span>
                         <span class="pill">Inteligencia Artificial</span>
-                        <span class="pill">Desarrollo web y móvil</span>
+                        <span class="pill">Sistemas para el sector financiero</span>
                         <span class="pill">Proyectos con impacto real</span>
                     </div>
                 </div>
@@ -1872,11 +1565,10 @@
             <div class="section-header">
                 <div class="section-kicker">Contacto</div>
                 <h2 id="contact-heading" class="section-title">
-                    ¿Hablamos de tu próximo proyecto?
+                    Hablemos
                 </h2>
                 <p class="section-subtitle">
-                    Si necesitas apoyo en desarrollo web o móvil, mejoras de arquitectura front-end o integración con
-                    servicios en la nube, estaré encantado de conversar.
+                    Si buscas a alguien para desarrollo web, móvil o soluciones con IA, estaré encantado de conversar.
                 </p>
             </div>
 
@@ -1888,15 +1580,15 @@
                     </p>
                     <p>
                         Puedes escribirme por correo, teléfono o revisar más trabajo en mis perfiles profesionales.
-                        Respondo especialmente a propuestas relacionadas con front-end, apps híbridas y soluciones con
-                        componentes inteligentes.
+                        Respondo especialmente a propuestas relacionadas con desarrollo full-stack, apps híbridas y
+                        soluciones con componentes inteligentes.
                     </p>
 
                     <div class="contact-details">
                         <div class="contact-item">
                             <div class="contact-label">Correo</div>
                             <div class="contact-value">
-                                <a href="mailto:kizurieta9883@uta.edu.ec">kizurieta9883@uta.edu.ec</a>
+                                <a href="mailto:daniel.izurieta11@gmail.com">daniel.izurieta11@gmail.com</a>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -1906,9 +1598,9 @@
                             </div>
                         </div>
                         <div class="contact-item">
-                            <div class="contact-label">Dirección</div>
+                            <div class="contact-label">Ubicación</div>
                             <div class="contact-value">
-                                Vía a Guaranda km5, 180101 Santa Rosa
+                                Santa Rosa, Ambato – Ecuador
                             </div>
                         </div>
                         <div class="contact-item">
@@ -1922,7 +1614,6 @@
                         <div class="contact-item">
                             <div class="contact-label">LinkedIn</div>
                             <div class="contact-value">
-                                <!-- Reemplaza con tu URL real de LinkedIn -->
                                 <a href="https://www.linkedin.com/in/ING-Izurieta-Daniel" target="_blank" rel="noreferrer">
                                     linkedin.com/in/ING-Izurieta-Daniel
                                 </a>
@@ -1938,7 +1629,7 @@
                     </p>
                     <div class="pill-row" style="margin-top: 0.6rem;">
                         <span class="pill">Proyectos freelance</span>
-                        <span class="pill">Prácticas / pasantías</span>
+                        <span class="pill">Oportunidades profesionales</span>
                         <span class="pill">Desarrollo web</span>
                         <span class="pill">Desarrollo móvil</span>
                         <span class="pill">Integración con APIs</span>
@@ -1954,12 +1645,11 @@
 
     <footer>
         <div class="footer-inner">
-            <div>© <span id="year">2025</span> Kevin Daniel Izurieta Freire. Todos los derechos reservados.</div>
+            <div>© <span id="year">2026</span> Kevin Daniel Izurieta Freire. Todos los derechos reservados.</div>
             <div class="footer-links">
                 <a href="https://github.com/DanielXIzurietaXFreire" target="_blank" rel="noreferrer">
                     &lt;github.com/DanielXIzurietaXFreire /&gt;
                 </a>
-                <!-- Reemplaza con tu URL real de LinkedIn -->
                 <a href="https://www.linkedin.com/in/ING-Izurieta-Daniel" target="_blank" rel="noreferrer">
                     &lt;linkedin.com/in/ING-Izurieta-Daniel&gt;
                 </a>
